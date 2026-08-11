@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software Quality Engineering | Interactive Guide & Tools</title>
+  <meta name="description" content="Explore Software Quality Models (ISO/IEC 25010), interactive quality score calculators, code complexity metrics, and QA knowledge assessments.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome Icons for Visual Appeal -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-shield-halved" style="color: var(--accent-blue);"></i>
+        <span>Quality<span class="gradient-text">Soft</span></span>
+        <span class="logo-badge">ISO 25010</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#foundations" class="active">Foundations</a></li>
+        <li><a href="#iso-model">ISO 25010 Model</a></li>
+        <li><a href="#calculator">Quality Calculator</a></li>
+        <li><a href="#sandbox">Code Sandbox</a></li>
+        <li><a href="#testing-levels">Testing Matrix</a></li>
+        <li><a href="#quiz">Knowledge Quiz</a></li>
+      </ul>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <i class="fa-solid fa-check-double"></i> Software Quality Assurance & Engineering
+        </div>
+        <h1 class="hero-title">Building High-Reliability, <span class="gradient-text">Defect-Free</span> Software Systems</h1>
+        <p class="hero-desc">
+          Master the principles, international standards (ISO/IEC 25010), quality metrics, automated testing matrices, and real-time complexity calculations.
+        </p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-primary">
+            <i class="fa-solid fa-calculator"></i> Calculate Quality Score
+          </a>
+          <a href="#iso-model" class="btn btn-outline">
+            <i class="fa-solid fa-cubes"></i> Explore ISO 25010
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h4>8</h4>
+            <p>ISO Product Quality Attributes</p>
+          </div>
+          <div class="stat-item">
+            <h4>30+</h4>
+            <p>Quality Sub-characteristics</p>
+          </div>
+          <div class="stat-item">
+            <h4>99.9%</h4>
+            <p>Target System Reliability</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-quality-badge">
+          <div class="badge-header">
+            <span><i class="fa-solid fa-chart-line" style="color: var(--accent-blue);"></i> Live Quality Assessment</span>
+            <span class="pill-status">PASSED</span>
+          </div>
+          <div class="metric-bar-group">
+            <div>
+              <div class="metric-label-row">
+                <span>Maintainability Index</span>
+                <span>88 / 100</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 88%; background: var(--accent-emerald);"></div>
+              </div>
+            </div>
+            <div>
+              <div class="metric-label-row">
+                <span>Test Code Coverage</span>
+                <span>92.4%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 92.4%; background: var(--accent-blue);"></div>
+              </div>
+            </div>
+            <div>
+              <div class="metric-label-row">
+                <span>Security Audit Score</span>
+                <span>95.0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 95%; background: var(--accent-purple);"></div>
+              </div>
+            </div>
+            <div>
+              <div class="metric-label-row">
+                <span>Defect Density</span>
+                <span>0.02 / KLOC</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 96%; background: var(--accent-indigo);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Foundations Section -->
+  <section class="foundations" id="foundations">
+    <div class="container">
+      <h2 class="section-title">Core Quality <span class="gradient-text">Pillars</span></h2>
+      <p class="section-subtitle">Understanding the foundational concepts of Quality Assurance (QA), Quality Control (QC), and Verification vs. Validation.</p>
+
+      <div class="foundation-grid">
+        <div class="glass-card foundation-card">
+          <div class="icon-box"><i class="fa-solid fa-shield-check"></i></div>
+          <h3>Quality Assurance (QA)</h3>
+          <p>A process-oriented, proactive discipline focused on preventing defects by establishing standard practices, code reviews, process audits, and automated integration pipelines.</p>
+        </div>
+
+        <div class="glass-card foundation-card">
+          <div class="icon-box" style="background: rgba(168, 85, 247, 0.1); color: var(--accent-purple);"><i class="fa-solid fa-bug-slash"></i></div>
+          <h3>Quality Control (QC)</h3>
+          <p>A product-oriented, reactive discipline focused on identifying defects in the actual software through test execution, security scans, performance benchmarks, and user acceptance.</p>
+        </div>
+
+        <div class="glass-card foundation-card">
+          <div class="icon-box" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald);"><i class="fa-solid fa-clipboard-check"></i></div>
+          <h3>Verification vs Validation</h3>
+          <p><strong>Verification:</strong> "Are we building the product right?" (Conformity to specs & static analysis).<br><strong>Validation:</strong> "Are we building the right product?" (Fulfilling user needs & runtime testing).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISO/IEC 25010 Model Section -->
+  <section class="iso-section" id="iso-model">
+    <div class="container">
+      <h2 class="section-title">ISO/IEC 25010 <span class="gradient-text">Software Quality Model</span></h2>
+      <p class="section-subtitle">The international standard categorizing software product quality into 8 primary characteristics and over 30 sub-characteristics.</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Characteristics</button>
+        <button class="filter-btn" data-filter="functional">Functional</button>
+        <button class="filter-btn" data-filter="technical">Technical & Performance</button>
+        <button class="filter-btn" data-filter="security">Security & Reliability</button>
+      </div>
+
+      <div class="iso-grid" id="isoGrid">
+        <!-- Dynamically rendered or static fallback cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Software Quality Index Calculator -->
+  <section class="calculator-section" id="calculator">
+    <div class="container">
+      <h2 class="section-title">Interactive <span class="gradient-text">Quality Index Calculator</span></h2>
+      <p class="section-subtitle">Adjust key engineering parameters to calculate your software project's overall Software Quality Score (SQS) in real time.</p>
+
+      <div class="glass-card calc-layout">
+        <div class="calc-inputs">
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Unit & Integration Test Coverage (%)</span>
+              <span class="slider-val" id="valCoverage">80%</span>
+            </div>
+            <input type="range" id="inputCoverage" min="0" max="100" value="80">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Cyclomatic Complexity (Avg per Function)</span>
+              <span class="slider-val" id="valComplexity">6</span>
+            </div>
+            <input type="range" id="inputComplexity" min="1" max="25" value="6">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Documentation & API Spec Completeness (%)</span>
+              <span class="slider-val" id="valDoc">85%</span>
+            </div>
+            <input type="range" id="inputDoc" min="0" max="100" value="85">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Automated CI/CD Pipeline Maturity (%)</span>
+              <span class="slider-val" id="valCi">90%</span>
+            </div>
+            <input type="range" id="inputCi" min="0" max="100" value="90">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Unresolved Defect Density (Per KLOC)</span>
+              <span class="slider-val" id="valDefects">0.5</span>
+            </div>
+            <input type="range" id="inputDefects" min="0" max="10" step="0.1" value="0.5">
+          </div>
+        </div>
+
+        <div class="gauge-container">
+          <div class="gauge-ring">
+            <svg class="gauge-svg" viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="50%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+              </defs>
+              <circle class="gauge-circle-bg" cx="100" cy="100" r="90"></circle>
+              <circle class="gauge-circle-val" id="gaugeCircle" cx="100" cy="100" r="90"></circle>
+            </svg>
+            <div class="gauge-text">
+              <span class="gauge-number" id="gaugeScore">85</span>
+              <span class="gauge-label">Quality Score</span>
+            </div>
+          </div>
+
+          <span class="calc-status-badge" id="calcStatus">PRODUCTION READY</span>
+
+          <div class="calc-recommendations">
+            <strong>Key Insights & Recommendations:</strong>
+            <ul id="recommendationsList">
+              <li><i class="fa-solid fa-circle-check" style="color: var(--accent-emerald);"></i> Test coverage is healthy (>75%).</li>
+              <li><i class="fa-solid fa-circle-check" style="color: var(--accent-emerald);"></i> Cyclomatic complexity is within manageable thresholds.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Complexity Sandbox -->
+  <section class="sandbox-section" id="sandbox">
+    <div class="container">
+      <h2 class="section-title">Code Metric <span class="gradient-text">Sandbox</span></h2>
+      <p class="section-subtitle">Paste or edit JavaScript/C-like code snippets to analyze Cyclomatic Complexity, Maintainability Index, and estimated Technical Debt.</p>
+
+      <div class="sandbox-layout">
+        <div class="code-editor-box">
+          <div class="editor-header">
+            <span><i class="fa-solid fa-code"></i> Live Code Analyzer</span>
+            <span>Language: JS</span>
+          </div>
+          <textarea class="code-input" id="codeInput" spellcheck="false">// Sample Code for Quality Analysis
+function processUserOrder(order, user, discountCode) {
+  if (!order || !user) {
+    return { status: 'ERROR', message: 'Invalid input' };
+  }
+  
+  let totalPrice = 0;
+  for (let i = 0; i < order.items.length; i++) {
+    let item = order.items[i];
+    if (item.inStock) {
+      if (item.isOnSale && discountCode) {
+        totalPrice += item.price * 0.8;
+      } else if (item.isVIP) {
+        totalPrice += item.price * 0.9;
+      } else {
+        totalPrice += item.price;
+      }
+    } else {
+      console.warn("Item out of stock:", item.id);
+    }
+  }
+  
+  if (totalPrice > 100 && user.isGoldMember) {
+    totalPrice -= 15;
+  }
+  
+  return { status: 'SUCCESS', total: totalPrice };
+}</textarea>
+        </div>
+
+        <div class="metrics-dashboard">
+          <div class="metric-card">
+            <i class="fa-solid fa-diagram-project" style="color: var(--accent-blue); font-size: 1.5rem;"></i>
+            <div class="metric-card-val" id="metricComplexity">6</div>
+            <div class="metric-card-lbl">Cyclomatic Complexity</div>
+          </div>
+
+          <div class="metric-card">
+            <i class="fa-solid fa-heart-pulse" style="color: var(--accent-emerald); font-size: 1.5rem;"></i>
+            <div class="metric-card-val" id="metricMaintainability">78</div>
+            <div class="metric-card-lbl">Maintainability Index (/100)</div>
+          </div>
+
+          <div class="metric-card">
+            <i class="fa-solid fa-clock-history" style="color: var(--accent-amber); font-size: 1.5rem;"></i>
+            <div class="metric-card-val" id="metricTechDebt">0.8 hrs</div>
+            <div class="metric-card-lbl">Est. Refactoring Debt</div>
+          </div>
+
+          <div class="metric-card">
+            <i class="fa-solid fa-code-branch" style="color: var(--accent-purple); font-size: 1.5rem;"></i>
+            <div class="metric-card-val" id="metricDecisionPoints">5</div>
+            <div class="metric-card-lbl">Decision Branches (if/for/else)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testing Levels Section -->
+  <section class="foundations" id="testing-levels">
+    <div class="container">
+      <h2 class="section-title">Software Testing <span class="gradient-text">Pyramid & Matrix</span></h2>
+      <p class="section-subtitle">Structuring your automated and manual testing strategy across application layers.</p>
+
+      <div class="foundation-grid">
+        <div class="glass-card">
+          <div class="icon-box" style="color: var(--accent-blue);"><i class="fa-solid fa-cubes-stacked"></i></div>
+          <h3>1. Unit Testing</h3>
+          <p><strong>Scope:</strong> Isolated functions, classes, or modules.<br><strong>Speed:</strong> Instant (ms).<br><strong>Cost:</strong> Very Low.<br><strong>Tools:</strong> Jest, JUnit, PyTest.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="icon-box" style="color: var(--accent-indigo);"><i class="fa-solid fa-network-wired"></i></div>
+          <h3>2. Integration Testing</h3>
+          <p><strong>Scope:</strong> Interaction between DB, APIs, microservices.<br><strong>Speed:</strong> Moderate (seconds).<br><strong>Cost:</strong> Medium.<br><strong>Tools:</strong> Postman, Supertest, Testcontainers.</p>
+        </div>
+
+        <div class="glass-card">
+          <div class="icon-box" style="color: var(--accent-purple);"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>3. System & E2E Testing</h3>
+          <p><strong>Scope:</strong> Full end-to-end user journeys & UI flows.<br><strong>Speed:</strong> Slow (minutes).<br><strong>Cost:</strong> High.<br><strong>Tools:</strong> Cypress, Playwright, Selenium.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quiz Section -->
+  <section class="quiz-section" id="quiz">
+    <div class="container">
+      <h2 class="section-title">Quality Software <span class="gradient-text">Knowledge Quiz</span></h2>
+      <p class="section-subtitle">Test your understanding of software quality models, testing principles, and metrics.</p>
+
+      <div class="glass-card quiz-container" id="quizCard">
+        <div class="quiz-header">
+          <span id="quizProgress">Question 1 of 5</span>
+          <span id="quizScoreText">Score: 0</span>
+        </div>
+
+        <h3 id="quizQuestion" style="margin-bottom: 1.5rem; font-size: 1.25rem;">Question text goes here?</h3>
+
+        <div id="quizOptions">
+          <!-- Options rendered dynamically -->
+        </div>
+
+        <div class="quiz-explanation" id="quizExplanation" style="display: none;">
+          <!-- Explanation text rendered here -->
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+          <button class="btn btn-primary" id="quizNextBtn" style="display: none;">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISO Detail Modal -->
+  <div class="modal-overlay" id="isoModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <div id="modalContent">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Quality Software Engineering Platform &copy; 2026. Built with HTML5, CSS3, and JavaScript.</p>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem;">Adhering to ISO/IEC 25010 Standards and Software Engineering Best Practices.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
